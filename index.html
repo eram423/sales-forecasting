@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales forecast</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f5;--ink:#12302b;--line:#9db5ae;--go:#0b6e5b;--bad:#a3231f}
+@media (prefers-color-scheme:dark){:root{--bg:#10201d;--ink:#e4efec;--line:#47655e;--go:#1d8a73;--bad:#ff9b94}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:4rem 1.25rem}
+h1{font:700 2.25rem/1.15 Georgia,serif;margin:0 0 .5rem}
+form{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.5rem}
+input{display:block;width:100%;margin:.5rem 0 1.25rem}
+button{background:var(--go);color:#fff;border:0;border-radius:4px;padding:.7rem 1.2rem;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.error{color:var(--bad);font-weight:600}
+small{display:block;margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sales forecast</h1>
+  <p>Upload your order history to get daily sales, predictions and one forecast for what comes next.</p>
+  {% if error_text %}<p class="error" role="alert">{{ error_text }}</p>{% endif %}
+  <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+    <label for="file">CSV file</label>
+    <input id="file" type="file" name="file" accept=".csv" required>
+    <button type="submit">Download predictions</button>
+  </form>
+  <small>Needs the columns “Order Date” (day/month/year) and “Sales”, with at least 5 different dates. Maximum 10 MB.</small>
+</main>
+</body>
+</html>
